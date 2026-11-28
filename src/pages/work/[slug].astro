@@ -1,9 +1,10 @@
 ---
 import { sitePath } from '../../site';
 import Base from '../../layouts/Base.astro';
-import { coverFor, projects } from '../../projects';
+import { imagePath, portfolio } from '../../content';
 
 export function getStaticPaths() {
+  const { projects } = portfolio;
   return projects.map((project, index) => ({
     params: { slug: project.slug },
     props: { project, next: projects[(index + 1) % projects.length] },
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 
 const { project, next } = Astro.props;
 ---
-<Base title={`${project.title} — Manzoor`} description={project.description} image={coverFor(project)}>
+<Base title={`${project.title} — ${portfolio.profile.name}`} description={project.description} image={project.cover ? imagePath(project.cover) : undefined}>
   <main id="main" class="detail shell">
     <div id="top" class="detail-head">
       <a class="plain-link" href={sitePath('/#work')}>← All work</a>
@@ -21,8 +22,8 @@ const { project, next } = Astro.props;
       <p>{project.description}</p>
     </div>
     <div class="detail-gallery">
-      {project.pages.map((page, index) => <img src={sitePath(`/art/sheet-${page}.webp`)} width="1536" height="864" alt={index === 0 ? project.alt : `${project.title}, portfolio artwork ${index + 1}`} loading={index ? 'lazy' : 'eager'} />)}
+      {project.gallery.map((image, index) => <img src={imagePath(image)} alt={image.alt} loading={index ? 'lazy' : 'eager'} />)}
     </div>
-    <a class="next-project" href={sitePath(`/work/${next.slug}/`)}><span><small>Next project</small>{next.title}</span><span class="symbol" aria-hidden="true">↗</span></a>
+    {next.slug !== project.slug && <a class="next-project" href={sitePath(`/work/${next.slug}/`)}><span><small>Next project</small>{next.title}</span><span class="symbol" aria-hidden="true">↗</span></a>}
   </main>
 </Base>

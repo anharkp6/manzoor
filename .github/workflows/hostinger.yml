@@ -1,0 +1,39 @@
+name: Publish portfolio to Hostinger
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manzoor-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: hostinger
+    env:
+      WORDPRESS_URL: ${{ vars.WORDPRESS_URL }}
+      HOSTINGER_HOST: ${{ vars.HOSTINGER_HOST }}
+      HOSTINGER_PORT: ${{ vars.HOSTINGER_PORT }}
+      HOSTINGER_USER: ${{ vars.HOSTINGER_USER }}
+      HOSTINGER_WEB_ROOT: ${{ vars.HOSTINGER_WEB_ROOT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build from the published WordPress portfolio
+        run: |
+          : "${WORDPRESS_URL:?Configure WORDPRESS_URL in the hostinger environment.}"
+          npm ci
+          npm run build
+      - name: Upload the static site
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: bash scripts/deploy-hostinger.sh

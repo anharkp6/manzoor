@@ -1,9 +1,11 @@
 ---
+import { imagePath, portfolio } from '../content';
 import { sitePath } from '../site';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
-const { title, description, image = sitePath('/art/manzoor.webp') } = Astro.props;
+const { title, description, image = imagePath(portfolio.profile.portrait) } = Astro.props;
+const { profile } = portfolio;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,7 +24,7 @@ const { title, description, image = sitePath('/art/manzoor.webp') } = Astro.prop
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell nav">
-      <a class="wordmark" href={sitePath('/')} aria-label="Manzoor home">manzoor<span>.</span></a>
+      <a class="wordmark" href={sitePath('/')} aria-label={`${profile.name} home`}>{profile.name.toLowerCase()}<span>.</span></a>
       <nav aria-label="Main navigation">
         <a href={sitePath('/#work')}>Work</a>
         <a href={sitePath('/#about')}>About</a>
@@ -35,14 +37,14 @@ const { title, description, image = sitePath('/art/manzoor.webp') } = Astro.prop
     <div class="shell footer">
       <div class="eyebrow"><i></i> CONTACT</div>
       <div class="footer-main">
-        <h2>Have a project<br/> in mind<span>?</span></h2>
-        <a class="button primary" href="mailto:domansoor@gmail.com">Email Manzoor <span class="symbol" aria-hidden="true">↗</span></a>
+        <h2>{profile.contactHeading.replace(/\?$/, '')}{profile.contactHeading.endsWith('?') && <span>?</span>}</h2>
+        {profile.email && <a class="button primary" href={`mailto:${profile.email}`}>Email {profile.name} <span class="symbol" aria-hidden="true">↗</span></a>}
       </div>
       <div class="footer-bottom">
-        <a class="wordmark" href={sitePath('/')}>manzoor<span>.</span></a>
+        <a class="wordmark" href={sitePath('/')}>{profile.name.toLowerCase()}<span>.</span></a>
         <div class="socials">
-          <a href="https://www.behance.net/Mansoorny">Behance <span class="symbol" aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/manzoor-mhd-b1030b1b7/">LinkedIn <span class="symbol" aria-hidden="true">↗</span></a>
+          {profile.behance && <a href={profile.behance}>Behance <span class="symbol" aria-hidden="true">↗</span></a>}
+          {profile.linkedin && <a href={profile.linkedin}>LinkedIn <span class="symbol" aria-hidden="true">↗</span></a>}
         </div>
         <a href="#top">Back to top ↑</a>
       </div>
