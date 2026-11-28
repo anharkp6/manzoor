@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { coverFor, projects } from '../../projects';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+---
+<Base title={`${project.title} — Manzoor`} description={project.description} image={coverFor(project)}>
+  <main id="main" class="detail shell">
+    <div id="top" class="detail-head">
+      <a class="plain-link" href="/#work">← All work</a>
+      <div class="eyebrow"><i></i> {project.category}</div>
+      <h1>{project.title}<span>.</span></h1>
+      <p>{project.description}</p>
+    </div>
+    <div class="detail-gallery">
+      {project.pages.map((page, index) => <img src={`/art/sheet-${page}.webp`} width="1536" height="864" alt={index === 0 ? project.alt : `${project.title}, portfolio artwork ${index + 1}`} loading={index ? 'lazy' : 'eager'} />)}
+    </div>
+    <a class="next-project" href={`/work/${next.slug}/`}><span><small>Next project</small>{next.title}</span><span class="symbol" aria-hidden="true">↗</span></a>
+  </main>
+</Base>
