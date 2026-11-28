@@ -1,3 +1,5 @@
+import { sitePath } from './site';
+
 export const categories = ['Branding', 'Social media', 'Packaging & layout', 'UI / UX', 'Event design'] as const;
 type Category = typeof categories[number];
 
@@ -31,5 +33,5 @@ export const projects: Project[] = [
 ];
 
 export const coverFor = (project: Project) => project.cover
-  ? `/art/cover-${project.cover}.webp`
-  : `/art/sheet-${project.pages[0]}.webp`;
+  ? sitePath(`/art/cover-${project.cover}.webp`)
+  : sitePath(`/art/sheet-${project.pages[0]}.webp`);

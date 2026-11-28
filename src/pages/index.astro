@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../site';
 import Base from '../layouts/Base.astro';
 import { categories, coverFor, projects } from '../projects';
 ---
@@ -15,7 +16,7 @@ import { categories, coverFor, projects } from '../projects';
       </div>
     </div>
     <figure class="hero-portrait">
-      <img src="/art/manzoor.webp" width="530" height="541" alt="Black-and-white portrait of Manzoor" fetchpriority="high" />
+      <img src={sitePath('/art/manzoor.webp')} width="530" height="541" alt="Black-and-white portrait of Manzoor" fetchpriority="high" />
       <figcaption><span>MANZOOR</span><span>KERALA / DUBAI</span></figcaption>
     </figure>
     <div class="hero-bottom"><a href="#work">↓ &nbsp; SCROLL TO WORK</a><span>PORTFOLIO / 2023</span></div>
@@ -34,7 +35,7 @@ import { categories, coverFor, projects } from '../projects';
       <div class="project-grid">
         {projects.map((project) => (
           <article data-category={project.category}>
-            <a class="project-card" href={`/work/${project.slug}/`}>
+            <a class="project-card" href={sitePath(`/work/${project.slug}/`)}>
               <div class="project-image"><img src={coverFor(project)} alt={project.alt} width="960" height="650" loading="lazy" decoding="async" /></div>
               <div class="project-meta"><div><span>{project.category}</span><h3>{project.title}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
             </a>
