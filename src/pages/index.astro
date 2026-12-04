@@ -1,0 +1,107 @@
+---
+import { sitePath } from '../site';
+import Base from '../layouts/Base.astro';
+import { imagePath, portfolio } from '../content';
+const { categories, projects, profile } = portfolio;
+---
+<Base title={`${profile.name} — ${profile.role}`} description={profile.workIntro}>
+<main id="main">
+  <section class="hero shell" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="eyebrow hero-in"><i></i> {profile.role}</div>
+      <h1 class="hero-in" id="hero-title">{profile.name}<span>.</span></h1>
+      <p class="hero-in">{profile.tagline}</p>
+      <div class="hero-in hero-actions">
+        <a class="button primary" href="#work">Explore my work <span class="symbol" aria-hidden="true">↘</span></a>
+        <a class="plain-link" href="#about">About me <span class="symbol" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <figure class="hero-portrait">
+      <img src={imagePath(profile.portrait)} width="530" height="541" alt={profile.portrait.alt} fetchpriority="high" />
+      <figcaption><span>{profile.name}</span><span>{profile.location}</span></figcaption>
+    </figure>
+    <div class="hero-bottom"><a href="#work">↓ &nbsp; SCROLL TO WORK</a><span>{profile.portfolioLabel}</span></div>
+  </section>
+
+  <section id="work" class="work">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <div><div class="eyebrow"><i></i> PORTFOLIO</div><h2>Selected work<span>.</span></h2></div>
+        <p>{profile.workIntro}</p>
+      </div>
+      {projects.length > 0 && <div class="filters" role="group" aria-label="Filter projects" hidden>
+        {['All work', ...categories.filter((category) => projects.some((project) => project.category === category))].map((category, index) => <button type="button" data-filter={category} aria-pressed={index === 0}>{category}</button>)}
+      </div>}
+      <p class="sr-only" role="status" id="filter-status"></p>
+      <div class="project-grid">
+        {projects.map((project) => (
+          <article data-category={project.category}>
+            <a class="project-card" href={sitePath(`/work/${project.slug}/`)}>
+              {project.cover && <div class="project-image"><img src={imagePath(project.cover)} alt={project.cover.alt} width="960" height="650" loading="lazy" decoding="async" /></div>}
+              <div class="project-meta"><div><span>{project.category}</span><h3>{project.title}</h3></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about shell">
+    <div data-reveal>
+      <div class="eyebrow"><i></i> ABOUT</div>
+      <h2>Hi, I’m<br/>{profile.name}<span>.</span></h2>
+    </div>
+    <div class="about-copy" data-reveal>
+      {profile.bio.split(/\n\s*\n/).filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
+      {profile.experience.trim() && <>
+        <h3>Experience</h3>
+        <ul class="experience">
+          {profile.experience.split('\n').filter((row) => row.trim()).map((row) => {
+            const [company, place] = row.split('|').map((part) => part.trim());
+            return <li><span>{company}</span>{place && <span>{place}</span>}</li>;
+          })}
+        </ul>
+      </>}
+    </div>
+  </section>
+</main>
+</Base>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.75 } })
+      .from('.hero-portrait', { clipPath: 'inset(0 0 100% 0)' })
+      .from('.hero-in', { y: 26, opacity: 0, stagger: 0.09 }, 0.12);
+    gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
+      gsap.from(element, { y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: element, start: 'top 89%', once: true } });
+    });
+  });
+
+  const filters = document.querySelector<HTMLElement>('.filters');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-category]'));
+  const status = document.querySelector<HTMLElement>('#filter-status');
+
+  filters?.removeAttribute('hidden');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    gsap.killTweensOf(cards);
+    gsap.set(cards, { clearProps: 'opacity,transform' });
+    const visible = cards.filter((card) => {
+      card.hidden = button.dataset.filter !== 'All work' && card.dataset.category !== button.dataset.filter;
+      return !card.hidden;
+    });
+    if (status) status.textContent = `${visible.length} ${visible.length === 1 ? 'project' : 'projects'} shown`;
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      gsap.from(visible, { y: 14, opacity: 0, duration: 0.3, stagger: { amount: 0.2 }, clearProps: 'opacity,transform' });
+    }
+    ScrollTrigger.refresh();
+  }));
+</script>

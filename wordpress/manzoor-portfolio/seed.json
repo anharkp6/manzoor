@@ -1,0 +1,305 @@
+{
+  "categories": [
+    "Branding",
+    "Social media",
+    "Packaging & layout",
+    "UI / UX",
+    "Event design"
+  ],
+  "profile": {
+    "name": "Manzoor",
+    "role": "Graphic designer / Illustrator",
+    "tagline": "From brand identities to event graphics, I design for the places people meet a brand.",
+    "location": "Kerala / Dubai",
+    "portfolioLabel": "Portfolio / 2023",
+    "workIntro": "A collection of brand identities, campaigns, packaging, interfaces and event graphics.",
+    "bio": "I’m a graphic designer and illustrator from Kerala, India. My work spans agencies, in-house teams and events in Dubai and India.\n\nI work across branding, advertising, photo retouching, photography and image manipulation. Outside design, I enjoy travel and cricket.",
+    "experience": "Vibrand 360 Agency | Dubai\nCPI Business / Blip Events | Dubai · Project-based\nHotpack Global | Dubai\nMagicsign | India",
+    "contactHeading": "Have a project\nin mind?",
+    "email": "domansoor@gmail.com",
+    "behance": "https://www.behance.net/Mansoorny",
+    "linkedin": "https://www.linkedin.com/in/manzoor-mhd-b1030b1b7/",
+    "portrait": {
+      "src": "/art/manzoor.webp",
+      "alt": "Black-and-white portrait of Manzoor"
+    }
+  },
+  "projects": [
+    {
+      "slug": "ruman-al-madeena",
+      "title": "Ruman Al Madeena",
+      "category": "Branding",
+      "description": "A gold-and-black identity for Ruman Al Madeena Group of Companies in Dubai, shown across stationery, apparel and vehicle branding.",
+      "cover": {
+        "src": "/art/cover-5.webp",
+        "alt": "Gold and black identity applied to stationery, a van and a T-shirt"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-5.webp",
+          "alt": "Gold and black identity applied to stationery, a van and a T-shirt"
+        }
+      ]
+    },
+    {
+      "slug": "snack-packaging",
+      "title": "Snack packaging",
+      "category": "Packaging & layout",
+      "description": "A selection of snack and pantry packaging, from brightly colored popcorn bags to chocolate and chapati packs.",
+      "cover": {
+        "src": "/art/cover-17.webp",
+        "alt": "Popcorn and snack packaging in orange, blue and yellow"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-17.webp",
+          "alt": "Popcorn and snack packaging in orange, blue and yellow"
+        },
+        {
+          "src": "/art/sheet-18.webp",
+          "alt": "Snack packaging, portfolio artwork 2"
+        },
+        {
+          "src": "/art/sheet-19.webp",
+          "alt": "Snack packaging, portfolio artwork 3"
+        }
+      ]
+    },
+    {
+      "slug": "automotive-social",
+      "title": "Automotive social campaigns",
+      "category": "Social media",
+      "description": "Automotive campaign graphics adapted for social feeds and mobile screens.",
+      "cover": {
+        "src": "/art/sheet-14.webp",
+        "alt": "Automotive campaign graphics and a mobile social feed mockup"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-14.webp",
+          "alt": "Automotive campaign graphics and a mobile social feed mockup"
+        }
+      ]
+    },
+    {
+      "slug": "adio-global",
+      "title": "ADIO Global microsite",
+      "category": "UI / UX",
+      "description": "Design layouts for an Abu Dhabi Investment Office virtual event, including registration, a countdown and event login.",
+      "cover": {
+        "src": "/art/cover-26.webp",
+        "alt": "ADIO virtual event site displayed on a laptop"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-26.webp",
+          "alt": "ADIO virtual event site displayed on a laptop"
+        }
+      ]
+    },
+    {
+      "slug": "eand-enterprise",
+      "title": "e& enterprise event",
+      "category": "Event design",
+      "description": "Event graphics shown in context, including stage screens, branded displays and a photo backdrop.",
+      "cover": {
+        "src": "/art/cover-28.webp",
+        "alt": "Event stage graphics, branded displays and a media wall"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-28.webp",
+          "alt": "Event stage graphics, branded displays and a media wall"
+        }
+      ]
+    },
+    {
+      "slug": "tilex",
+      "title": "Tilex Tile Shoppe",
+      "category": "Branding",
+      "description": "A red-and-white brand identity for Tilex Tile Shoppe in Kerala, applied to signage, stationery and merchandise.",
+      "cover": {
+        "src": "/art/cover-7.webp",
+        "alt": "Tilex identity across red and white branded mockups"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-7.webp",
+          "alt": "Tilex identity across red and white branded mockups"
+        }
+      ]
+    },
+    {
+      "slug": "kefco",
+      "title": "Kefco International",
+      "category": "Branding",
+      "description": "A navy identity for a UAE fast-moving consumer goods company, presented across stationery and vehicle graphics.",
+      "cover": {
+        "src": "/art/sheet-6.webp",
+        "alt": "Kefco logo, stationery and delivery vehicle"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-6.webp",
+          "alt": "Kefco logo, stationery and delivery vehicle"
+        }
+      ]
+    },
+    {
+      "slug": "euro-travels",
+      "title": "Euro Travels",
+      "category": "Branding",
+      "description": "A visual identity for an Ajman travel agency, shown through signage, stationery and a web mockup.",
+      "cover": {
+        "src": "/art/sheet-8.webp",
+        "alt": "Euro Travels logo with green and blue brand applications"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-8.webp",
+          "alt": "Euro Travels logo with green and blue brand applications"
+        }
+      ]
+    },
+    {
+      "slug": "colors-wedding-castle",
+      "title": "Colors Wedding Castle",
+      "category": "Branding",
+      "description": "A purple identity for a clothing shop in Edakkara, shown on packaging, stationery and retail signage.",
+      "cover": {
+        "src": "/art/sheet-9.webp",
+        "alt": "Colors Wedding Castle purple logo and retail brand mockups"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-9.webp",
+          "alt": "Colors Wedding Castle purple logo and retail brand mockups"
+        }
+      ]
+    },
+    {
+      "slug": "landmark-restaurant",
+      "title": "Landmark Restaurant",
+      "category": "Branding",
+      "description": "Restaurant branding for Landmark in Dubai, applied to uniforms, takeaway cups and bags.",
+      "cover": {
+        "src": "/art/sheet-10.webp",
+        "alt": "Landmark Restaurant logo, uniform and takeaway packaging"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-10.webp",
+          "alt": "Landmark Restaurant logo, uniform and takeaway packaging"
+        }
+      ]
+    },
+    {
+      "slug": "newyork-gents",
+      "title": "Newyork Gents Shop",
+      "category": "Branding",
+      "description": "A yellow-and-black retail identity for a menswear shop in Kerala.",
+      "cover": {
+        "src": "/art/sheet-11.webp",
+        "alt": "Newyork Gents Shop logo and yellow retail mockups"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-11.webp",
+          "alt": "Newyork Gents Shop logo and yellow retail mockups"
+        }
+      ]
+    },
+    {
+      "slug": "logo-collection",
+      "title": "Logo collection",
+      "category": "Branding",
+      "description": "A collection of logos across retail, hospitality and other businesses.",
+      "cover": {
+        "src": "/art/sheet-12.webp",
+        "alt": "A grid of logos from Manzoor’s portfolio"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-12.webp",
+          "alt": "A grid of logos from Manzoor’s portfolio"
+        }
+      ]
+    },
+    {
+      "slug": "product-social",
+      "title": "Product social campaigns",
+      "category": "Social media",
+      "description": "Product-led social graphics and digital mockups featuring colorful campaign compositions.",
+      "cover": {
+        "src": "/art/sheet-15.webp",
+        "alt": "Colorful product graphics alongside desktop and mobile mockups"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-15.webp",
+          "alt": "Colorful product graphics alongside desktop and mobile mockups"
+        }
+      ]
+    },
+    {
+      "slug": "print-campaigns",
+      "title": "Print & campaign layouts",
+      "category": "Packaging & layout",
+      "description": "Campaign layouts across outdoor advertising, posters and printed collateral.",
+      "cover": {
+        "src": "/art/sheet-20.webp",
+        "alt": "Campaign layouts applied across posters and outdoor displays"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-20.webp",
+          "alt": "Campaign layouts applied across posters and outdoor displays"
+        },
+        {
+          "src": "/art/sheet-21.webp",
+          "alt": "Print & campaign layouts, portfolio artwork 2"
+        },
+        {
+          "src": "/art/sheet-22.webp",
+          "alt": "Print & campaign layouts, portfolio artwork 3"
+        },
+        {
+          "src": "/art/sheet-23.webp",
+          "alt": "Print & campaign layouts, portfolio artwork 4"
+        }
+      ]
+    },
+    {
+      "slug": "mobile-interfaces",
+      "title": "Mobile interface concepts",
+      "category": "UI / UX",
+      "description": "Two visual directions for mobile interfaces, including a red-and-black GITEX concept and a lighter editorial layout.",
+      "cover": {
+        "src": "/art/cover-25.webp",
+        "alt": "Mobile interfaces displayed on red and blue backgrounds"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-25.webp",
+          "alt": "Mobile interfaces displayed on red and blue backgrounds"
+        }
+      ]
+    },
+    {
+      "slug": "conference-graphics",
+      "title": "Conference graphics",
+      "category": "Event design",
+      "description": "A selection of conference graphics across presentation screens, stage backdrops and branded displays.",
+      "cover": {
+        "src": "/art/cover-29.webp",
+        "alt": "Blue conference graphics shown on stages and event displays"
+      },
+      "gallery": [
+        {
+          "src": "/art/sheet-29.webp",
+          "alt": "Blue conference graphics shown on stages and event displays"
+        }
+      ]
+    }
+  ]
+}
